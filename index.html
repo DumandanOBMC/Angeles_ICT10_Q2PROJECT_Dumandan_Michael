@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://pyscript.net/releases/2024.1.1/core.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+    <script type="module" src="https://pyscript.net/releases/2024.1.1/core.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <title>Bok Haven</title>
+    <style>
+    body {
+        background: #ffffff;
+        font-family: 'Poppins', sans-serif;
+        min-height: 100vh;
+        padding: 20px 0 50px 0;
+        color: #1a1a1a;
+    }
+
+    .container {
+        max-width: 80%;
+    }
+
+    .navbar-custom {
+        background-color: #d32027;
+        border-radius: 0;
+        margin-bottom: 30px;
+        padding: 15px 25px;
+        width: 100%;
+    }
+    .navbar-custom .navbar-brand {
+        color: white;
+        font-weight: 700;
+        font-size: 24px;
+        margin-left: 10px;
+        letter-spacing: 0.5px;
+    }
+    .navbar-custom .nav-link {
+        color: white !important;
+        font-weight: 500;
+        margin-left: 15px;
+        font-size: 16px;
+    }
+    .navbar-custom .nav-link:hover {
+        color: #ffcccc !important;
+        text-decoration: underline;
+    }
+
+    .header {
+        background: #1a1a1a;
+        color: white;
+        padding: 25px;
+        border-radius: 0;
+        margin-bottom: 30px;
+        width: 100%;
+    }
+
+    .menu-card {
+        background: white;
+        border-radius: 0;
+        border: 2px solid #d32027;
+        overflow: hidden;
+        width: 100%;
+    }
+
+    th {
+        background-color: #d32027;
+        color: white;
+        font-size: 18px;
+        padding: 12px;
+        text-transform: uppercase;
+    }
+
+    td {
+        padding: 10px;
+        font-size: 16px;
+        color: #1a1a1a;
+    }
+
+    .price {
+        font-weight: bold;
+        color: #d32027;
+    }
+
+    .opening-hours {
+        background: #fff2f2;
+        padding: 12px;
+        border-radius: 0;
+        margin-top: 20px;
+        text-align: center;
+        font-style: italic;
+        color: #1a1a1a;
+        font-size: 16px;
+        border: 1px solid #d32027;
+    }
+
+    .buton {
+        background-color: #1a1a1a;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 0;
+        font-size: 15px;
+    }
+    .buton:hover {
+        background-color: #d32027;
+    }
+
+    .order-now-btn {
+        background-color: #d32027;
+        color: white;
+        border: none;
+        border-radius: 0;
+        padding: 12px 25px;
+        margin-top: 25px;
+        font-weight: 600;
+        font-size: 16px;
+    }
+    .order-now-btn:hover {
+        background-color: #b0001a;
+    }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <nav class="navbar navbar-expand-lg navbar-custom">
+            <div class="container-fluid">
+                <a class="navbar-brand d-flex align-items-center" href="#">
+                    Bok Haven
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                    <ul class="navbar-nav">
+                        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="order.html">Order Now</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <div class="header text-center">
+            <div id="name1" class="display-4 fw-bold"></div>
+            <div id="owner" class="fs-5 mt-2"></div>
+            <div id="since" class="fs-6"></div>
+        </div>
+        
+        <div class="menu-card">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th id="heading1" colspan="2"></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><b>Product Name</b></td><td><b>Price (₱)</b></td></tr>
+                    <tr><td id="prod1"></td><td id="price1" class="price"></td></tr>
+                    <tr><td id="prod2"></td><td id="price2" class="price"></td></tr>
+                    <tr><td id="prod3"></td><td id="price3" class="price"></td></tr>
+                    <tr><td id="prod4"></td><td id="price4" class="price"></td></tr>
+                    <tr><td id="prod5"></td><td id="price5" class="price"></td></tr>
+                    <tr><td id="prod6"></td><td id="price6" class="price"></td></tr>
+                    <tr><td id="prod7"></td><td id="price7" class="price"></td></tr>
+                    <tr><td id="prod8"></td><td id="price8" class="price"></td></tr>
+                    <tr><td id="prod9"></td><td id="price9" class="price"></td></tr>
+                    <tr><td id="prod10"></td><td id="price10" class="price"></td></tr>
+                    <tr><td id="prod11"></td><td id="price11" class="price"></td></tr>
+                    <tr><td id="prod12"></td><td id="price12" class="price"></td></tr>
+                    <tr><td id="prod13"></td><td id="price13" class="price"></td></tr>
+                    <tr><td id="prod14"></td><td id="price14" class="price"></td></tr>
+                    <tr><td id="prod15"></td><td id="price15" class="price"></td></tr>
+                    <tr><td id="prod16"></td><td id="price16" class="price"></td></tr>
+                    <tr><td id="prod17"></td><td id="price17" class="price"></td></tr>
+                    <tr><td id="prod18"></td><td id="price18" class="price"></td></tr>
+                    <tr><td id="prod19"></td><td id="price19" class="price"></td></tr>
+                    <tr><td id="prod20"></td><td id="price20" class="price"></td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="text-center">
+            <a href="order.html">
+                <button class="order-now-btn">
+                    <i class="fas fa-shopping-cart me-2"></i>Order Now
+                </button>
+            </a>
+
+            <div class="opening-hours">
+                <i class="fas fa-clock me-2"></i>
+                <span id="openingHours"></span><br>
+            </div>
+
+            <div class="text-center mt-4">
+                <span id="orderType" class="badge">
+                    <button class="buton btn text-white">Dine In and Take Out Available</button>
+                </span>
+            </div>
+        </div>
+    </div>    
+
+    <script type="py" src="main.py"></script>
+</body>
+</html>

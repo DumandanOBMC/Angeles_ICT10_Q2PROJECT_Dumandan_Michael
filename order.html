@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://pyscript.net/releases/2024.7.1/core.css">
+  <script type="module" src="https://pyscript.net/releases/2024.7.1/core.js"></script>
+     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <title>Bok Haven</title>
+
+  <style>
+    body {
+      background: #ffffff;
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 0;
+      color: #3b2c22;
+    }
+
+    header {
+      display: flex;
+      justify-content: center;
+      padding: 20px 0;
+    }
+
+    .navbar {
+      background-color: #d32027;
+      width: 100%;
+      max-width: 1300px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 30px;
+    }
+
+    .navbar h1 {
+      color: white;
+      font-size: 24px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .navbar ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+      margin: 0;
+      padding: 0;
+    }
+
+    .navbar ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .navbar ul li a:hover{
+      text-decoration: underline;
+      font-weight: 600;
+    }
+
+    .container {
+      display: flex;
+      justify-content: space-between;
+      gap: 40px;
+      width: 85%;
+      margin: 40px auto;
+      background: white;
+      padding: 40px;
+      border: #d32027 2px solid;
+    }
+
+    .menu {
+      flex: 1.2;
+      max-height: 80vh;
+      overflow-y: auto;
+      padding-right: 20px;
+    }
+
+    .menu h2 {
+      color: #544235;
+      font-size: 22.4px;
+      margin-top: 25px;
+      margin-bottom: 15px;
+      border-bottom: 2px solid #b8a695;
+      display: inline-block;
+      padding-bottom: 5px;
+    }
+
+    .menu-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 15px;
+      border-bottom: 1px solid #e2d8cf;
+      padding-bottom: 10px;
+    }
+
+    .menu-item img {
+      width: 70px;
+      height: 70px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-right: 15px;
+      margin-left: 15px;
+    }
+
+    .menu-item .info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .menu-item .info span:first-child {
+      font-weight: 600;
+    }
+
+    .menu-item .info span:last-child {
+      color: #544235;
+      font-weight: 500;
+    }
+
+    .customer-details {
+      flex: 1;
+    }
+
+    .customer-details h2 {
+      color: #544235;
+      font-size: 22.4px;
+      margin-bottom: 20px;
+    }
+
+    .customer-details label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: 500;
+    }
+
+    .customer-details input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid red;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      background-color: white;
+    }
+
+    input::placeholder{
+      font-family: "Outfit", sans-serif;
+    }
+
+    .order-btn {
+      background-color: red;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      font-size: 16px;
+      font-weight: 600;
+      border-radius: 10px;
+      cursor: pointer;
+      width: 100%;
+      font-family: "Outfit", sans-serif;
+    }
+
+    .summary {
+      width: 75%;
+      background: white;
+      margin: 20px auto;
+      padding: 25px;
+      border: #d32027 2px solid;
+    }
+
+    .summary h2 {
+      color: #544235;
+      margin-bottom: 15px;
+      font-size: 25px;
+    }
+
+    .summary p {
+      margin: 5px 0;
+    }
+
+    .summary .total {
+      font-weight: 700;
+      color: #3b2c22;
+      font-size: 30px;
+      margin-top: 15px;
+    }
+
+    .back-btn {
+      display: block;
+      width: fit-content;
+      margin: 30px auto;
+      background-color: red;
+      color: white;
+      border: #d32027 2px solid;;
+      padding: 10px 20px;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+
+
+  </style>
+</head>
+
+<body>
+  <header>
+    <nav class="navbar">
+      <h1>Bok Haven</h1>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="order.html">Order Now</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="container">
+    <div class="menu">
+      <h2>Food</h2>
+      <div class="menu-item"><input type="checkbox" id="chicken_cutlet"><img src="download.jpeg"><div class="info"><span>Chicken Cutlet</span><span>₱180</span></div></div>
+      <div class="menu-item"><input type="checkbox" id="fried_chicken"><img src="AR-89268-triple-dipped-fried-chicken-beauty-4x3-3961ac838ddd41958e7cb9f49376cd68.jpg"><div class="info"><span>Fried Chicken</span><span>₱160</span></div></div>
+      <div class="menu-item"><input type="checkbox" id="chicken_pastil"><img src="Chicken-Pastil-500x500.jpg"><div class="info"><span>Chicken Pastil</span><span>₱130</span></div></div>
+      <div class="menu-item"><input type="checkbox" id="chicken_patties"><img src="Chicken-Cakes-Recipe-2.jpg"><div class="info"><span>Chicken Patties</span><span>₱140</span></div></div>
+      <div class="menu-item"><input type="checkbox" id="chicken_tenders"><img src="buttermilk-chicken-tenders-1200x1200-1.jpg"><div class="info"><span>Chicken Tenders</span><span>₱170</span></div></div>
+      <div class="menu-item"><input type="checkbox" id="lime_chicken"><img src="Easy-Cilantro-Lime-Chicken-skillet-close.jpg"><div class="info"><span>Lime Chicken</span><span>₱190</span></div></div>
+      <div class="menu-item"><input type="checkbox" id="garlic_butter"><img src="wholesomeyum-Garlic-Butter-Chicken-1.jpg"><div class="info"><span>Garlic Butter Chicken</span><span>₱200</span></div></div>
+      <div class="menu-item"><input type="checkbox" id="roasted_chicken"><img src="original-rotisserie-oven-whole-chicken-mobile.jpg"><div class="info"><span>Roasted Chicken</span><span>₱210</span></div></div>
+      <div class="menu-item"><input type="checkbox" id="adobo"><img src="adobo-in-a-pan_.jpg"><div class="info"><span>Chicken Adobo</span><span>₱150</span></div></div>
+      <div class="menu-item"><input type="checkbox" id="hotdogs"><img src="68395-hot-dog-hero.jpg"><div class="info"><span>Chicken Hotdogs</span><span>₱120</span></div></div>
+      <div class="menu-item"><input type="checkbox" id="popcorn"><img src="Popcorn-chicken_2-close-up.webp"><div class="info"><span>Chicken Popcorn</span><span>₱130</span></div></div>
+      <div class="menu-item"><input type="checkbox" id="bistek"><img src="chicken-bistek-11.jpg"><div class="info"><span>Chicken Bistek</span><span>₱160</span></div></div>
+      <div class="menu-item"><input type="checkbox" id="salted"><img src="creamy-salted-egg-yolk-chicken-2.jpg"><div class="info"><span>Salted Chicken</span><span>₱170</span></div></div>
+      <div class="menu-item"><input type="checkbox" id="cream"><img src="8820-cream-of-mshrooom-chicken-ddmfs-3X4-0435-cddc9ec2f602400bbbe08f2730013b0f.jpg"><div class="info"><span>Cream Chicken</span><span>₱180</span></div></div>
+      <div class="menu-item"><input type="checkbox" id="kungpao"><img src="Best-Kung-Pao-Chicken-IMAGE-2.jpg"><div class="info"><span>Kung Pao Chicken</span><span>₱190</span></div></div>
+      <div class="menu-item"><input type="checkbox" id="livergizzard"><img src="Chicken-liver-and-gizzard-in-oyster-sauce-recipe-2.jpg"><div class="info"><span>Chicken Liver and Gizzard Sauteu</span><span>₱120</span></div></div>
+      <div class="menu-item"><input type="checkbox" id="afritada"><img src="Special-Chicken-Afritada.jpg"><div class="info"><span>Chicken Afritada</span><span>₱160</span></div></div>
+      <div class="menu-item"><input type="checkbox" id="orange"><img src="Chinese-Orange-Chicken-thumbnail-500x375.jpg"><div class="info"><span>Orange Chicken</span><span>₱180</span></div></div>
+      <div class="menu-item"><input type="checkbox" id="korean"><img src="Korean-Fried-Chicken-square-FS-New-7377.jpg"><div class="info"><span>Korean Fried Chicken</span><span>₱200</span></div></div>
+      <div class="menu-item"><input type="checkbox" id="chickenskin"><img src="1000090399-1.jpeg"><div class="info"><span>Chicken Skin Fried</span><span>₱100</span></div></div>
+    </div>
+
+    <div class="customer-details">
+      <h2>Customer Details:</h2>
+      <label for="name">Customer Name</label>
+      <input type="text" id="name" placeholder="Enter your name">
+      <label for="address">Address</label>
+      <input type="text" id="address" placeholder="Enter your address">
+      <label for="contact">Contact Number</label>
+      <input type="text" id="contact" placeholder="0000-000-000">
+
+      <button class="order-btn" py-click="create_order">Create Order</button>
+    </div>
+  </div>
+
+<div class="summary">
+  <h2>Order Summary:</h2>
+  <p><b>Order for:</b> <span id="summary-name"></span></p>
+  <p><b>Address:</b> <span id="summary-address"></span></p>
+  <p><b>Contact number:</b> <span id="summary-contact"></span></p>
+  <p class="total">Total: ₱<span id="summary-total"></span></p>
+</div>
+
+
+  <a href="index.html" class="back-btn"><i class="fas fa-arrow-left"></i> Back to Home</a>
+
+  <script type="py" src="order.py"></script>
+</body>
+</html>
